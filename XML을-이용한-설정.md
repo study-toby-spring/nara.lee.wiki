@@ -24,8 +24,8 @@ userDao.setConnectionMaker(connectionMaker());
 
 ## XML의 의존관계 주입 정보
 * <property> 태그의 name과 ref를 구분할 수 있어야 한다.
-* * name: DI에서 사용할 setter(프로퍼티 이름)
-* * ref:  주입할 오브젝트를 정의하는 빈 ID
+ * name: DI에서 사용할 setter(프로퍼티 이름)
+ * ref:  주입할 오브젝트를 정의하는 빈 ID
 
 
 
