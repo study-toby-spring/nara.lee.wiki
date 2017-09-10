@@ -39,3 +39,6 @@ userDao.setConnectionMaker(connectionMaker());
     </bean>
 </beans>
 ```
+
+### XML을 이용하는 애플리케이션 컨텍스트
+### DataSource 인터페이스로 변환
