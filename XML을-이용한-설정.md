@@ -27,5 +27,15 @@ userDao.setConnectionMaker(connectionMaker());
     * name: DI에서 사용할 setter(프로퍼티 이름)
     * ref:  주입할 오브젝트를 정의하는 빈 ID
 
+### 같은 인터페이스 타입의 빈을 여러 개 정의한 경우
+```
+<beans>
+    <bean id="localDBConnectionMaker" class="...LocalDBConnectionMaker" />
+    <bean id="testDBConnectionMaker" class="...TestDBConeectionMaker" />
+    <bean id="productionDBConnectionMaker" class="...ProductionDBConnectionMAker" />
 
-
+    <bean id="userDao" class="springbook.user.dao.UserDao">
+        <property name="connectionMaker" ref="localDBConnectionMaker" />
+    </bean>
+</beans>
+```
