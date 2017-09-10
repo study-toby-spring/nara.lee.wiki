@@ -19,6 +19,13 @@
 * <property> 태그를 사용해 의존 오브젝트와의 관계를 정의한다. <property> 태그틑 name과 ref라는 두개의 애트리뷰트를 갖는데 name은 프로퍼티의 이름이다. 이 프로퍼티 이름으로 setter를 알 수 있다. ref는 setter를 통해 주입해줄 오브젝트의 빈 이름이다. DI할 오브젝트도 역시 빈이다.
 ```
 userDao.setConnectionMaker(connectionMaker());
-<property name="connectionMA
+<property name="connectionMaker" ref="connectionMaker" />
+```
+
+## XML의 의존관계 주입 정보
+* <property> 태그의 name과 ref를 구분할 수 있어야 한다.
+** name: DI에서 사용할 setter(프로퍼티 이름)
+** ref:  주입할 오브젝트를 정의하는 빈 ID
+
 
 
