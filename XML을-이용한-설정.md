@@ -1,17 +1,18 @@
 * 오브젝트 사이의 의존정보는 일일이 자바 코드로 만들어주면 번거롭다. 대부분 틀에 박힌 구조가 반복되고 바뀔때마다 자바 코드를 다시 컴파일하는 것도 귀찮은 작업이다.
 
-## XML의 장점
+### XML의 장점
 * 단순한 텍스트 파일이기 때문에 다루기 쉽다.
 * 컴파일과 같은 별도의 빌드 작업이 없다.
 * 환경이 달라져서 오브젝트의 관계가 바뀌는 경우에도 빠르게 변경사항을 반영할 수 있다.
 * 스키마다 DTD를 이용해서 정해진 포멧을 따라 작성됐는지 손쉽게 확인할 수도 있다.
 
-## @Bean 메소드를 통해 얻을 수 있는 빈의 DI 정보
+## 1.8.1 XML 설정
+### @Bean 메소드를 통해 얻을 수 있는 빈의 DI 정보
 * 빈의 이름: @Bean 메소드 이름, getBean()에서 사용된다
 * 빈의 클래스: 빈 오브젝트를 어떤 클래스를 이용해서 만들지 정의
 * 빈의 의존 오브젝트 : 빈의 생성자나 setter를 통해 의존 오브젝트를 넣어준다. *의존 오브젝트도 하나의 빈이므로* 이름이 있을 것이고, 그 이름에 해당하는 메소드를 호출해서 의존 오브젝트를 가져온다.
 
-## XML 설정
+### XML 설정
 * <beans> -> @Configuration
 * <bean id="methodName" -> @Bean methodName()
 * class="a.b.c...BeanClass"> -> return new BeanClass(); (*주의: 오브젝트를 만들 떄 사용하는 클래스 이름, 메소드 리턴 타입 적는 것 아님)
@@ -22,12 +23,12 @@ userDao.setConnectionMaker(connectionMaker());
 <property name="connectionMaker" ref="connectionMaker" />
 ```
 
-## XML의 의존관계 주입 정보
+### XML의 의존관계 주입 정보
 * <property> 태그의 name과 ref를 구분할 수 있어야 한다.
     * name: DI에서 사용할 setter(프로퍼티 이름)
     * ref:  주입할 오브젝트를 정의하는 빈 ID
 
-### 같은 인터페이스 타입의 빈을 여러 개 정의한 경우
+#### 같은 인터페이스 타입의 빈을 여러 개 정의한 경우
 ```
 <beans>
     <bean id="localDBConnectionMaker" class="...LocalDBConnectionMaker" />
@@ -39,10 +40,9 @@ userDao.setConnectionMaker(connectionMaker());
     </bean>
 </beans>
 ```
-
-### XML을 이용하는 애플리케이션 컨텍스트
-### DataSource 인터페이스로 변환
-### 프로퍼티 값의 주입
+## 1.8.2 XML을 이용하는 애플리케이션 컨텍스트
+## 1.8.3 DataSource 인터페이스로 변환
+## 1.8.4 프로퍼티 값의 주입
 ```
 <bean id="dataSource" class="org.springframework.jdbc.datasource.SimpleDriverDataSource">
         <property name="driverClass" value="com.mysql.jdbc.Driver" />
