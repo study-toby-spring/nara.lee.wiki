@@ -42,3 +42,12 @@ userDao.setConnectionMaker(connectionMaker());
 
 ### XML을 이용하는 애플리케이션 컨텍스트
 ### DataSource 인터페이스로 변환
+### 프로퍼티 값의 주입
+```
+<bean id="dataSource" class="org.springframework.jdbc.datasource.SimpleDriverDataSource">
+        <property name="driverClass" value="com.mysql.jdbc.Driver" />
+        <property name="url" value="jdbc:mysql://localhost/toby_spring" />
+        <property name="username" value="root" />
+        <property name="password" value="" />
+    </bean>
+```
