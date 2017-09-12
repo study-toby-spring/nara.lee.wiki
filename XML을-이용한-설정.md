@@ -51,5 +51,6 @@ userDao.setConnectionMaker(connectionMaker());
         <property name="password" value="" />
 </bean>
 ```
-ref 대신에 value 사용한다.
-value 애트리뷰트에 들어가는 것은 다른 빈의 이름이 아니라 setter 값
+* ref 대신에 value 사용한다.
+* value 애트리뷰트에 들어가는 것은 다른 빈의 이름이 아니라 setter 파라미터로 넘기는 string 값
+* Class 타입의 파라미터는 string으로 넘기지만 스프링이 setter 타입을 참고해서 적절한 형태로 변환한다.
