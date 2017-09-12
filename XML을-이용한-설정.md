@@ -49,5 +49,5 @@ userDao.setConnectionMaker(connectionMaker());
         <property name="url" value="jdbc:mysql://localhost/toby_spring" />
         <property name="username" value="root" />
         <property name="password" value="" />
-    </bean>
+</bean>
 ```
